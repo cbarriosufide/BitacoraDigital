@@ -1,10 +1,11 @@
-export type TagKind = 'tipo' | 'tiempo';
+export type TagKind = 'tipo' | 'tiempo' | 'ubicacion';
 export type EntryType = 'reporte' | 'nota';
 export type Status = 'abierto' | 'en_proceso' | 'cerrado';
 
 export type TypeTagValue = { kind: 'tipo'; id: string; label: string };
 export type TimeTagValue = { kind: 'tiempo'; iso: string };
-export type TagValue = TypeTagValue | TimeTagValue;
+export type LocationTagValue = { kind: 'ubicacion'; district: string; area?: string };
+export type TagValue = TypeTagValue | TimeTagValue | LocationTagValue;
 
 export type EntryTag = { kind: TagKind; value: TagValue; position: number };
 export type Entry = {

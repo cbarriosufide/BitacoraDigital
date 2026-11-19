@@ -1,6 +1,6 @@
 # Bitácora municipal
 
-Prototype front-end for a monitoring centre's incident logbook. It uses TipTap for a fast free-text editor with inline `/tipo` and `/tiempo` tags.
+Prototype front-end for a monitoring centre's incident logbook. It uses TipTap for a fast free-text editor with inline `/tipo`, `/tiempo`, and compound `/ubicacion` tags.
 
 ## Run locally
 
@@ -24,4 +24,8 @@ For a production check, run `npm run build`.
 - `src/storage/entries.ts`: localStorage boundary and first-load seed data.
 - `src/types` and `src/config`: data types, incident choices, and entry rules.
 
-The current slice saves every entry as a `reporte` and requires both tags. `/lugar`, `/persona`, `/reporte`, and `/nota` are intentionally left for the next iteration.
+The current slice saves every entry as a `reporte` and requires `/tipo` and `/tiempo`. `/persona`, `/reporte`, and `/nota` are intentionally left for the next iteration. `/ubicacion` stores a required district and optional area in one atomic tag.
+
+## Offline auto-tagging
+
+The composer includes an `Auto-aplicar al guardar` switch. `src/editor/autoTagging.ts` looks for Spanish incident keywords and common time phrases such as `a las 3:45 pm` or `hace 20 minutos`. Suggestions are always shown; when auto-apply is enabled, missing tags are inserted immediately before the entry is created. With it disabled, the operator can apply one suggestion or use `Aplicar todas`. The rules are local, deterministic, and can be expanded as real operator wording is collected.
