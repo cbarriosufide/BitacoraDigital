@@ -17,7 +17,7 @@ const seedEntries: Entry[] = [
 export function loadEntries(): Entry[] {
   const saved = localStorage.getItem(storageKey);
   if (!saved) { localStorage.setItem(storageKey, JSON.stringify(seedEntries)); return seedEntries; }
-  try { return JSON.parse(saved) as Entry[]; } catch { return seedEntries; }
+  try { return (JSON.parse(saved) as Partial<Entry>[]).map((entry) => ({ ...entry, caseId: entry.caseId ?? entry.id!, kind: entry.kind ?? 'incidente' })) as Entry[]; } catch { return seedEntries; }
 }
 
 export function saveEntries(entries: Entry[]): void { localStorage.setItem(storageKey, JSON.stringify(entries)); }

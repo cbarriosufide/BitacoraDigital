@@ -4,13 +4,16 @@ Prototype front-end for a monitoring centre's incident logbook. It uses TipTap f
 
 ## Run locally
 
-This environment does not have Node installed globally. With Nix:
+This environment does not have Node installed globally. With Nix, enter the
+project environment (which provides Node.js and Codex):
 
 ```bash
-nix shell nixpkgs#nodejs
+nix shell .
 npm install
 npm run dev
 ```
+
+For a persistent development shell, use `nix develop` instead.
 
 For a production check, run `npm run build`.
 
@@ -28,4 +31,6 @@ The current slice saves every entry as a `reporte` and requires `/tipo` and `/ti
 
 ## Offline auto-tagging
 
-The composer includes an `Auto-aplicar al guardar` switch. `src/editor/autoTagging.ts` looks for Spanish incident keywords and common time phrases such as `a las 3:45 pm` or `hace 20 minutos`. Suggestions are always shown; when auto-apply is enabled, missing tags are inserted immediately before the entry is created. With it disabled, the operator can apply one suggestion or use `Aplicar todas`. The rules are local, deterministic, and can be expanded as real operator wording is collected.
+The composer includes an `Auto-aplicar al guardar` switch. `src/editor/autoTagging.ts` looks for Spanish incident keywords, locations, and common time phrases such as `a las 3:45 pm` or `hace 20 minutos`. Suggestions are always shown; when applied, the detected phrase is replaced by the structured tag (for example, `Los Yoses` becomes a `/ubicacion` tag). When auto-apply is enabled, missing tags are applied immediately before the entry is created. With it disabled, the operator can apply one suggestion or use `Aplicar todas`. The rules are local, deterministic, and can be expanded as real operator wording is collected.
+
+On desktop computers, the local Spanish Hunspell dictionary powers optional automatic correction after Space. Corrections are conservative: one-letter words are ignored and only close dictionary matches are applied. Capitalization is restored at the start of a sentence. Pressing Backspace immediately after a correction restores the original word, and a temporary toast offers a `Revertir` button for four seconds. The dictionary assets are bundled locally and no report text leaves the browser.
