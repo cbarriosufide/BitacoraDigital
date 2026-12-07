@@ -14,7 +14,6 @@ export type Entry = {
   caseId?: string;
   kind?: EntryKind;
   parentId?: string;
-  nextFollowUpAt?: string;
   type: EntryType;
   text: string;
   content: Record<string, unknown>;
