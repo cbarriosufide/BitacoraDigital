@@ -12,8 +12,8 @@ const customCorrections: Record<string, string> = {
 
 // The dictionary is served as local app assets: no report text leaves the browser.
 void Promise.all([
-  fetch('/dictionaries/spanish.aff').then((response) => response.text()),
-  fetch('/dictionaries/spanish.dic').then((response) => response.text()),
+  fetch(`${import.meta.env.BASE_URL}dictionaries/spanish.aff`).then((response) => response.text()),
+  fetch(`${import.meta.env.BASE_URL}dictionaries/spanish.dic`).then((response) => response.text()),
 ]).then(([aff, dic]) => {
   spanishSpell = nspell({ aff, dic });
   readyListeners.forEach((listener) => listener());
